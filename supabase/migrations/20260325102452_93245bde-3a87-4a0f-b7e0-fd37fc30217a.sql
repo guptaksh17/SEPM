@@ -1,0 +1,2 @@
+ALTER TABLE public.ledger_events DROP CONSTRAINT ledger_events_event_type_check;
+ALTER TABLE public.ledger_events ADD CONSTRAINT ledger_events_event_type_check CHECK (event_type = ANY (ARRAY['HARVEST','TRANSIT','QA_TEST','FORMULATION','CERTIFICATION','PICKUP','DROPOFF','RECEIVE']::text[]));
